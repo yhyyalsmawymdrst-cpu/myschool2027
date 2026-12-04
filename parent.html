@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متوسطة يحيى السماوي للبنات - بوابة ولي الأمر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #14b8a6;
+            --secondary-color: #2dd4bf;
+            --accent-purple: #a855f7;
+            --accent-blue: #38bdf8;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #f43f5e;
+            --bg-color: #070b14;
+            --bg-gradient: radial-gradient(circle at 15% 15%, rgba(20, 184, 166, 0.14), transparent 40%),
+                           radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14), transparent 42%),
+                           radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.09), transparent 45%);
+            --card-bg: rgba(15, 23, 42, 0.88);
+            --surface-bg: rgba(30, 41, 59, 0.65);
+            --text-color: #f1f5f9;
+            --muted-text: #94a3b8;
+            --border-color: rgba(148, 163, 184, 0.18);
+            --glow-teal: 0 0 24px rgba(20, 184, 166, 0.22);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0 0 32px 0;
+            direction: rtl;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* الشريط الإعلاني العلوي المتحرك أفقياً باستمرار */
+        .ticker-wrapper {
+            width: 100%;
+            background: linear-gradient(90deg, rgba(13, 148, 136, 0.22), rgba(124, 58, 237, 0.24), rgba(13, 148, 136, 0.22));
+            border-bottom: 1px solid rgba(45, 212, 191, 0.35);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            overflow: hidden;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+        }
+
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 38s linear infinite;
+            padding: 9px 0;
+        }
+
+        .ticker-wrapper:hover .ticker-track,
+        .ticker-wrapper:active .ticker-track {
+            animation-play-state: paused;
+        }
+
+        .ticker-group {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #e2e8f0;
+            padding: 0 26px;
+            white-space: nowrap;
+        }
+
+        .ticker-item.featured {
+            color: #5eead4;
+            font-size: 14px;
+            text-shadow: 0 0 12px rgba(45, 212, 191, 0.45);
+        }
+
+        .ticker-item.contact-info {
+            color: #fde68a;
+        }
+
+        .ticker-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-purple));
+            box-shadow: 0 0 8px var(--secondary-color);
+            flex-shrink: 0;
+        }
+
+        @keyframes marqueeScroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(50%);
+            }
+        }
+
+        .page-wrapper {
+            padding: 14px 10px 0;
+        }
+
+        .container {
+            max-width: 100%;
+            width: 100%;
+            margin: 8px auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 18px 15px;
+            border-radius: 18px;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--primary-color);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), var(--glow-teal);
+        }
+
+        @media (min-width: 768px) {
+            .page-wrapper {
+                padding: 20px 16px 0;
+            }
+            .container {
+                max-width: 740px;
+                padding: 32px;
+                margin: 14px auto;
+                border-radius: 22px;
+            }
+        }
+
+        .top-bar-actions {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .music-toggle-btn {
+            flex: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            font-size: 18px;
+            line-height: 1;
+            border-radius: 50%;
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(45, 212, 191, 0.35);
+            color: #99f6e4;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .music-toggle-btn.muted {
+            border-color: rgba(148, 163, 184, 0.3);
+            color: #94a3b8;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 0 0 8px 0;
+            font-size: 21px;
+            font-weight: 800;
+            background: linear-gradient(120deg, #f8fafc, #5eead4, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.2px;
+        }
+
+        @media (min-width: 768px) {
+            h2 {
+                font-size: 25px;
+            }
+        }
+
+        .welcome-box {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.11), rgba(168, 85, 247, 0.08));
+            border: 1px solid rgba(45, 212, 191, 0.25);
+            padding: 13px 15px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            color: #cbd5e1;
+            line-height: 1.65;
+            font-size: 13.5px;
+            text-align: center;
+        }
+
+        .welcome-box strong {
+            color: #5eead4;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(9, 13, 24, 0.85);
+            color: #ffffff;
+            border: 1.5px solid rgba(148, 163, 184, 0.28);
+            border-radius: 11px;
+            font-size: 16px;
+            font-family: 'Cairo', sans-serif;
+            text-align: center;
+            transition: border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+        }
+
+        input::placeholder {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: var(--secondary-color);
+            background: rgba(15, 23, 42, 0.98);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.16), 0 0 18px rgba(20, 184, 166, 0.22);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 11px 14px;
+            background: linear-gradient(135deg, #0d9488, #14b8a6);
+            color: #ffffff;
+            border: 1px solid rgba(94, 234, 212, 0.25);
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            transition: transform 0.22s ease, box-shadow 0.25s ease, filter 0.25s ease, background 0.25s ease, color 0.25s ease;
+            box-shadow: 0 4px 14px rgba(13, 148, 136, 0.3);
+        }
+
+        button:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(20, 184, 166, 0.38);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: rgba(51, 65, 85, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(71, 85, 105, 0.9);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+        }
+
+        .result-section {
+            margin-top: 24px;
+            display: none;
+            animation: sectionReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes sectionReveal {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .student-info {
+            background: linear-gradient(135deg, rgba(88, 28, 135, 0.22), rgba(15, 118, 110, 0.16));
+            border: 1px solid rgba(192, 132, 252, 0.28);
+            padding: 15px 16px;
+            border-radius: 14px;
+            margin-bottom: 18px;
+            line-height: 1.9;
+            font-size: 13.5px;
+            color: #e2e8f0;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .student-info strong {
+            color: #99f6e4;
+        }
+
+        .wavy-name {
+            font-weight: 800;
+            font-size: 17px;
+            background: linear-gradient(90deg, #c084fc, #f472b6, #38bdf8, #2dd4bf);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            animation: waveFlow 4.5s linear infinite;
+        }
+
+        @keyframes waveFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* تبويبات عصرية مرتبة بانتقال سلس */
+        .tabs {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: rgba(9, 13, 24, 0.85);
+            padding: 5px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 18px;
+            gap: 5px;
+        }
+
+        .tab-indicator {
+            position: absolute;
+            top: 5px;
+            bottom: 5px;
+            width: calc((100% - 20px) / 3);
+            right: 5px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0d9488, #14b8a6);
+            box-shadow: 0 4px 15px rgba(20, 184, 166, 0.35);
+            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, box-shadow 0.3s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .tabs[data-active="attendance"] .tab-indicator {
+            transform: translateX(-100%);
+            background: linear-gradient(135deg, #ea580c, #f59e0b);
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35);
+        }
+
+        .tabs[data-active="behavior"] .tab-indicator {
+            transform: translateX(-200%);
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.35);
+        }
+
+        .tab-btn {
+            position: relative;
+            z-index: 1;
+            flex: unset;
+            padding: 10px 6px;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            font-family: 'Cairo', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #94a3b8;
+            cursor: pointer;
+            border-radius: 10px;
+            transform: none !important;
+            transition: color 0.28s ease;
+        }
+
+        .tab-btn:hover {
+            color: #f8fafc;
+            filter: none !important;
+        }
+
+        .tab-btn.active {
+            color: #ffffff;
+        }
+
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: tabFadeSlide 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes tabFadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: rgba(11, 16, 29, 0.72);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0;
+            font-size: 12.5px;
+            white-space: nowrap;
+        }
+
+        @media (min-width: 768px) {
+            table {
+                font-size: 14px;
+            }
+        }
+
+        th, td {
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            padding: 10px 8px;
+            text-align: center;
+            transition: background-color 0.2s ease;
+        }
+
+        /* تنسيق جدول الدرجات الداكن */
+        #gradesTab th {
+            background: linear-gradient(180deg, rgba(37, 99, 235, 0.42), rgba(29, 78, 216, 0.28));
+            color: #e0f2fe;
+            font-weight: 700;
+        }
+        #gradesTab td {
+            background-color: rgba(15, 23, 42, 0.65);
+            color: #f1f5f9;
+        }
+        #gradesTab tr:hover td {
+            background-color: rgba(30, 58, 138, 0.32);
+        }
+
+        .low-grade {
+            color: #f43f5e;
+            text-decoration: underline;
+            text-decoration-color: #f43f5e;
+        }
+
+        /* تنسيق جدول الغيابات الداكن */
+        #attendanceTab th {
+            background: linear-gradient(180deg, rgba(234, 88, 12, 0.45), rgba(194, 65, 12, 0.3));
+            color: #ffedd5;
+            font-weight: 700;
+        }
+        #attendanceTab td {
+            background-color: rgba(15, 23, 42, 0.65);
+            color: #f1f5f9;
+        }
+        #attendanceTab tr:hover td {
+            background-color: rgba(154, 52, 18, 0.28);
+        }
+
+        /* تنسيق جدول السلوك الداكن */
+        #behaviorTab th {
+            background: linear-gradient(180deg, rgba(124, 58, 237, 0.45), rgba(91, 33, 182, 0.3));
+            color: #f3e8ff;
+            font-weight: 700;
+        }
+        #behaviorTab td {
+            background-color: rgba(15, 23, 42, 0.65);
+            color: #f1f5f9;
+        }
+        #behaviorTab tr:hover td {
+            background-color: rgba(107, 33, 168, 0.28);
+        }
+
+        .excellence-badge {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(20, 184, 166, 0.14));
+            color: #6ee7b7;
+            padding: 11px 14px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 13.5px;
+            border: 1px solid rgba(52, 211, 153, 0.38);
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.14);
+        }
+
+        .alert-box {
+            padding: 11px 14px;
+            border-radius: 12px;
+            margin-top: 12px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+
+        .alert-1 {
+            background-color: rgba(245, 158, 11, 0.16);
+            color: #fcd34d;
+            border: 1px solid rgba(245, 158, 11, 0.4);
+        }
+
+        .alert-2 {
+            background-color: rgba(234, 88, 12, 0.18);
+            color: #fdba74;
+            border: 1px solid rgba(234, 88, 12, 0.45);
+        }
+
+        .alert-3 {
+            background-color: rgba(244, 63, 94, 0.18);
+            color: #fda4af;
+            border: 1px solid rgba(244, 63, 94, 0.45);
+        }
+
+        .error-msg {
+            color: #fb7185;
+            text-align: center;
+            margin-top: 14px;
+            font-weight: 600;
+            font-size: 14px;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- شريط إعلاني أفقي مستمر في الأعلى -->
+<div class="ticker-wrapper" aria-label="إعلانات متوسطة يحيى السماوي للبنات">
+    <div class="ticker-track">
+        <div class="ticker-group">
+            <span class="ticker-item featured"><span class="ticker-dot"></span>متوسطة يحيى السماوي للبنات — بوابة متابعة أولياء الأمور</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>متابعة مستمرة للدرجات والحضور والسلوك لراحة وطمأنينة أولياء الأمور</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>بيئة تعليمية داعمة وكادر تربوي متميز يرافق الطالبات خطوة بخطوة</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>أنشطة مدرسية ومبادرات تربوية تعزز تفوق الطالبات</span>
+            <span class="ticker-item featured"><span class="ticker-dot"></span>متوسطة يحيى السماوي للبنات — رعاية وعلم وتفوق</span>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+            <span class="ticker-item featured"><span class="ticker-dot"></span>متوسطة يحيى السماوي للبنات — بوابة متابعة أولياء الأمور</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>متابعة مستمرة للدرجات والحضور والسلوك لراحة وطمأنينة أولياء الأمور</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>بيئة تعليمية داعمة وكادر تربوي متميز يرافق الطالبات خطوة بخطوة</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>أنشطة مدرسية ومبادرات تربوية تعزز تفوق الطالبات</span>
+            <span class="ticker-item featured"><span class="ticker-dot"></span>متوسطة يحيى السماوي للبنات — رعاية وعلم وتفوق</span>
+        </div>
+    </div>
+</div>
+
+<div class="page-wrapper">
+    <div class="container">
+        <div class="top-bar-actions">
+            <button type="button" id="musicToggleBtn" class="music-toggle-btn muted" onclick="toggleAmbientMusic()" aria-label="تشغيل أو إيقاف الموسيقى" title="تشغيل أو إيقاف الموسيقى">
+                <span id="musicIcon">🔇</span>
+            </button>
+        </div>
+
+        <h2>متوسطة يحيى السماوي للبنات</h2>
+        
+        <div class="welcome-box">
+            <strong>أهلاً بك عزيزي ولي الأمر المحترم</strong><br>
+            هنا يمكنك الاطلاع على آخر درجات ابنتك، غياباتها، وملاحظاتها السلوكية فور توفرها.
+        </div>
+        
+        <div class="form-group">
+            <label for="studentCode">أدخل الكود الخاص بابنتك:</label>
+            <input type="text" id="studentCode" placeholder="مثال: YS80841765" autocomplete="off">
+        </div>
+        
+        <div class="btn-group">
+            <button onclick="fetchStudentData(false)">عرض البيانات</button>
+            <button onclick="clearSavedData()" class="btn-secondary">مسح الكود المحفوظ</button>
+        </div>
+        
+        <div id="errorMsg" class="error-msg"></div>
+
+        <div id="resultSection" class="result-section">
+            <div class="student-info" id="studentProfile"></div>
+
+            <div class="tabs" id="mainTabs" data-active="grades">
+                <div class="tab-indicator"></div>
+                <button class="tab-btn active" onclick="switchTab('grades')">الدرجات</button>
+                <button class="tab-btn" onclick="switchTab('attendance')">الغيابات</button>
+                <button class="tab-btn" onclick="switchTab('behavior')">السلوك</button>
+            </div>
+
+            <!-- تبويب الدرجات -->
+            <div id="gradesTab" class="tab-content active">
+                <div id="excellenceContainer"></div>
+                <div class="table-responsive">
+                    <table id="gradesTable">
+                        <thead>
+                            <tr>
+                                <th>المادة</th>
+                                <th>الفترة</th>
+                                <th>الدرجة</th>
+                                <th>التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- تبويب الغيابات -->
+            <div id="attendanceTab" class="tab-content">
+                <div class="table-responsive">
+                    <table id="attendanceTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%;">ت</th>
+                                <th style="width: 80%;">التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div id="attendanceSummary" style="margin-top: 12px; font-weight: bold; text-align: center; font-size: 13px; color: #cbd5e1;"></div>
+                <div id="attendanceAlert"></div>
+            </div>
+
+            <!-- تبويب السلوك -->
+            <div id="behaviorTab" class="tab-content">
+                <div class="table-responsive">
+                    <table id="behaviorTable">
+                        <thead>
+                            <tr>
+                                <th>ت</th>
+                                <th>التاريخ</th>
+                                <th>ملاحظة السلوك</th>
+                                <th>المدرس/الإداري</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const STORAGE_CODE_KEY = 'yahya_samawi_student_code';
+const DATA_JSON_URL = 'students_data.json';
+
+// --- موسيقى خلفية هادئة مدمجة عبر Web Audio API ---
+const ambientPlayer = {
+    ctx: null,
+    masterGain: null,
+    timerId: null,
+    isPlaying: false,
+    userMuted: false,
+    step: 0,
+    chords: [
+        [146.83, 220.00, 261.63, 329.63],
+        [130.81, 196.00, 246.94, 329.63],
+        [116.54, 174.61, 220.00, 293.66],
+        [164.81, 246.94, 293.66, 392.00]
+    ],
+    melodyNotes: [587.33, 523.25, 440.00, 392.00, 440.00, 523.25, 659.25, 587.33],
+
+    initContext() {
+        if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+            this.masterGain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+        }
+    },
+
+    playSoftTone(freq, duration, volume = 0.035, type = 'sine') {
+        if (!this.ctx || !this.isPlaying) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1100, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + Math.min(0.6, duration * 0.35));
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterGain);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.05);
+    },
+
+    start() {
+        if (this.userMuted) return;
+        this.initContext();
+        if (this.isPlaying) return;
+
+        this.isPlaying = true;
+        this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
+        this.masterGain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+        this.masterGain.gain.linearRampToValueAtTime(0.45, this.ctx.currentTime + 1.2);
+        updateMusicButtonUI(true);
+
+        const tick = () => {
+            if (!this.isPlaying || !this.ctx) return;
+            const chordIdx = Math.floor(this.step / 4) % this.chords.length;
+            if (this.step % 4 === 0) {
+                this.chords[chordIdx].forEach((f, idx) => {
+                    this.playSoftTone(f, 5.2, idx === 0 ? 0.04 : 0.022, 'sine');
+                });
+            }
+            const noteFreq = this.melodyNotes[this.step % this.melodyNotes.length];
+            if (this.step % 2 === 0) {
+                this.playSoftTone(noteFreq, 2.4, 0.018, 'triangle');
+            }
+            this.step++;
+        };
+
+        tick();
+        this.timerId = setInterval(tick, 1300);
+    },
+
+    stop(markMuted = false) {
+        if (markMuted) {
+            this.userMuted = true;
+        }
+        this.isPlaying = false;
+        if (this.timerId) {
+            clearInterval(this.timerId);
+            this.timerId = null;
+        }
+        if (this.ctx && this.masterGain) {
+            this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
+            this.masterGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.15);
+        }
+        updateMusicButtonUI(false);
+    }
+};
+
+function updateMusicButtonUI(playing) {
+    const btn = document.getElementById('musicToggleBtn');
+    const icon = document.getElementById('musicIcon');
+    if (!btn || !icon) return;
+    if (playing) {
+        btn.classList.remove('muted');
+        icon.textContent = '🔊';
+    } else {
+        btn.classList.add('muted');
+        icon.textContent = '🔇';
+    }
+}
+
+function toggleAmbientMusic() {
+    if (ambientPlayer.isPlaying) {
+        ambientPlayer.stop(true);
+    } else {
+        ambientPlayer.userMuted = false;
+        ambientPlayer.start();
+    }
+}
+
+function decodeBase64UTF8(base64Str) {
+    try {
+        const binString = atob(base64Str);
+        const bytes = Uint8Array.from(binString, (m) => m.codePointAt(0));
+        return new TextDecoder().decode(bytes);
+    } catch (e) {
+        return decodeURIComponent(escape(atob(base64Str)));
+    }
+}
+
+// تحويل الأرقام إلى الأرقام العربية الهندية (٠١٢٣٤٥٦٧٨٩)
+function toArabicNumerals(input) {
+    if (input === null || input === undefined) return '-';
+    const str = String(input);
+    const arabicNumbers = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    return str.replace(/\d/g, (digit) => arabicNumbers[digit]);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    try {
+        ambientPlayer.start();
+    } catch (e) {}
+
+    const unlockAudio = () => {
+        if (!ambientPlayer.isPlaying && !ambientPlayer.userMuted) {
+            ambientPlayer.start();
+        }
+    };
+    document.addEventListener('pointerdown', unlockAudio, { once: true });
+    document.addEventListener('keydown', unlockAudio, { once: true });
+
+    const savedCode = localStorage.getItem(STORAGE_CODE_KEY);
+    if (savedCode) {
+        document.getElementById('studentCode').value = savedCode;
+        fetchStudentData(true);
+    }
+
+    document.getElementById('studentCode').addEventListener('keypress', function(event) {
+        if (event.key === 'Enter') {
+            fetchStudentData(false);
+        }
+    });
+});
+
+function switchTab(tabName) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+    document.getElementById('mainTabs').setAttribute('data-active', tabName);
+
+    if (tabName === 'grades') {
+        document.querySelector('.tabs button:nth-of-type(1)').classList.add('active');
+        document.getElementById('gradesTab').classList.add('active');
+    } else if (tabName === 'attendance') {
+        document.querySelector('.tabs button:nth-of-type(2)').classList.add('active');
+        document.getElementById('attendanceTab').classList.add('active');
+    } else if (tabName === 'behavior') {
+        document.querySelector('.tabs button:nth-of-type(3)').classList.add('active');
+        document.getElementById('behaviorTab').classList.add('active');
+    }
+}
+
+function clearSavedData() {
+    localStorage.removeItem(STORAGE_CODE_KEY);
+    document.getElementById('studentCode').value = '';
+    document.getElementById('resultSection').style.display = 'none';
+    document.getElementById('errorMsg').style.color = '#5eead4';
+    document.getElementById('errorMsg').innerText = "تم مسح الكود المحفوظ بنجاح.";
+}
+
+async function fetchStudentData(isAuto = false) {
+    if (!ambientPlayer.isPlaying && !ambientPlayer.userMuted) {
+        ambientPlayer.start();
+    }
+
+    const code = document.getElementById('studentCode').value.trim();
+    const errorMsg = document.getElementById('errorMsg');
+    const resultSection = document.getElementById('resultSection');
+    
+    errorMsg.innerText = "";
+    resultSection.style.display = "none";
+
+    if (!code) {
+        if (!isAuto) errorMsg.innerText = "الرجاء إدخال الكود الخاص بابنتك.";
+        return;
+    }
+
+    if (!isAuto) {
+        errorMsg.style.color = "var(--secondary-color)";
+        errorMsg.innerText = "جاري البحث واستعلام البيانات...";
+    }
+
+    try {
+        const separator = DATA_JSON_URL.includes('?') ? '&' : '?';
+        const response = await fetch(`${DATA_JSON_URL}${separator}t=${new Date().getTime()}`);
+        if (!response.ok) throw new Error("تعذر الاتصال بقاعدة بيانات المدرسة.");
+        
+        const data = await response.json();
+
+        if (!data[code]) {
+            errorMsg.style.color = "var(--danger-color)";
+            if (!isAuto) errorMsg.innerText = "الكود غير صحيح أو غير موجود في النظام.";
+            return;
+        }
+
+        errorMsg.innerText = "";
+        localStorage.setItem(STORAGE_CODE_KEY, code);
+
+        const encryptedPayload = data[code];
+        const decryptedString = decodeBase64UTF8(encryptedPayload);
+        const student = JSON.parse(decryptedString);
+
+        let profileHtml = `
+            <strong>اسم الطالبة:</strong> <span class="wavy-name">${student.profile.name || 'غير محدد'}</span><br>
+            <strong>المرحلة:</strong> ${student.profile.stage || ''} | <strong>القسم:</strong> ${student.profile.dept || ''} | <strong>الشعبة:</strong> ${student.profile.group || ''}<br>
+            <strong>الرمز المدرسي:</strong> ${toArabicNumerals(student.profile.schoolCode || '')} | <strong>الكود:</strong> ${code}
+        `;
+        document.getElementById('studentProfile').innerHTML = profileHtml;
+
+        // --- 1. الدرجات (منع تكرار المادة لنفس الفترة الزمنية تماماً) ---
+        const gradesTbody = document.querySelector('#gradesTable tbody');
+        gradesTbody.innerHTML = "";
+        let hasExcellence = false;
+
+        if (student.grades && student.grades.length > 0) {
+            const uniqueGradesMap = new Map();
+            
+            student.grades.forEach(g => {
+                const subjectName = (g.subject || '').trim();
+                const periodName = (g.period || '').trim();
+                
+                if (subjectName !== 'ملاحظة سلوكية' && 
+                    subjectName !== 'التقييم الجماعي' && 
+                    !subjectName.includes('تقييم') && 
+                    subjectName !== 'غياب سابق' && 
+                    subjectName !== 'غياب') {
+                    
+                    const uniqueKey = `${subjectName}_${periodName}`;
+                    uniqueGradesMap.set(uniqueKey, g);
+                }
+            });
+
+            const filteredGrades = Array.from(uniqueGradesMap.values());
+
+            if (filteredGrades.length > 0) {
+                filteredGrades.forEach(g => {
+                    const rawScore = g.score !== null && g.score !== undefined ? String(g.score).trim() : '';
+                    const normalizedScoreStr = rawScore.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+                    const hasNumericScore = normalizedScoreStr !== '' && !Number.isNaN(parseFloat(normalizedScoreStr));
+                    let scoreVal = hasNumericScore ? parseFloat(normalizedScoreStr) : 0;
+                    if (hasNumericScore && scoreVal >= 90) hasExcellence = true;
+                    const isLowGrade = hasNumericScore && scoreVal <= 49;
+                    
+                    let arabicScore = toArabicNumerals(g.score || '-');
+                    let arabicDate = toArabicNumerals(g.date || '-');
+
+                    gradesTbody.innerHTML += `<tr>
+                        <td>${g.subject || '-'}</td>
+                        <td>${g.period || '-'}</td>
+                        <td><b class="${isLowGrade ? 'low-grade' : ''}">${arabicScore}</b></td>
+                        <td>${arabicDate}</td>
+                    </tr>`;
+                });
+            } else {
+                gradesTbody.innerHTML = `<tr><td colspan="4">لا توجد درجات مسجلة حالياً</td></tr>`;
+            }
+        } else {
+            gradesTbody.innerHTML = `<tr><td colspan="4">لا توجد درجات مسجلة حالياً</td></tr>`;
+        }
+
+        const excellenceContainer = document.getElementById('excellenceContainer');
+        if (hasExcellence) {
+            excellenceContainer.innerHTML = `<div class="excellence-badge">🌟 نشكرك على تميز ابنتك!</div>`;
+        } else {
+            excellenceContainer.innerHTML = "";
+        }
+
+        // --- 2. الغيابات (تقتصر حصراً على الغيابات الفعلية فقط) ---
+        const attTbody = document.querySelector('#attendanceTable tbody');
+        attTbody.innerHTML = "";
+        let absenceCount = 0;
+
+        if (student.attendance && Array.isArray(student.attendance) && student.attendance.length > 0) {
+            student.attendance.forEach((a) => {
+                absenceCount++;
+                let attendanceDate = toArabicNumerals(a.date || '-');
+                let arabicIndex = toArabicNumerals(absenceCount);
+                
+                attTbody.innerHTML += `<tr>
+                    <td>${arabicIndex}</td>
+                    <td style="direction: ltr; unicode-bidi: embed;">${attendanceDate}</td>
+                </tr>`;
+            });
+        }
+
+        if (absenceCount === 0) {
+            attTbody.innerHTML = `<tr><td colspan="2">سجل الحضور ممتاز، لا توجد غيابات مسجلة</td></tr>`;
+        }
+
+        document.getElementById('attendanceSummary').innerText = `مجموع أيام الغياب: ${toArabicNumerals(absenceCount)} يوم`;
+        
+        const alertBox = document.getElementById('attendanceAlert');
+        alertBox.innerHTML = "";
+        if (absenceCount > 21) {
+            alertBox.innerHTML = `<div class="alert-box alert-3">⚠️ إنذار نهائي (تجاوز الغياب 21 يوماً)</div>`;
+        } else if (absenceCount > 14) {
+            alertBox.innerHTML = `<div class="alert-box alert-2">⚠️ إنذار ثاني واستدعاء ولي أمر (تجاوز الغياب 14 يوماً)</div>`;
+        } else if (absenceCount > 7) {
+            alertBox.innerHTML = `<div class="alert-box alert-1">⚠️ إنذار أولي (تجاوز الغياب 7 أيام)</div>`;
+        }
+
+        // --- 3. الملاحظات السلوكية (تشمل الملاحظات والتقييم الجماعي وأي تقييمات أخرى) ---
+        const behTbody = document.querySelector('#behaviorTable tbody');
+        behTbody.innerHTML = "";
+        let behaviorCount = 0;
+
+        if (student.behavior && Array.isArray(student.behavior) && student.behavior.length > 0) {
+            student.behavior.forEach((b) => {
+                behaviorCount++;
+                let arabicBehaviorIndex = toArabicNumerals(behaviorCount);
+                let arabicBehaviorDate = toArabicNumerals(b.date || '-');
+                
+                let noteTitle = b.subject ? `<span style="color: #c084fc; font-weight: bold;">[${b.subject}]</span><br>` : '';
+
+                behTbody.innerHTML += `<tr>
+                    <td style="width: 8%; text-align: center;">${arabicBehaviorIndex}</td>
+                    <td style="width: 22%; text-align: center; direction: ltr; unicode-bidi: embed;">${arabicBehaviorDate}</td>
+                    <td style="width: 45%; text-align: right; padding: 10px; white-space: normal; line-height: 1.6;">${noteTitle}${b.note || 'ملاحظة سلوكية'}</td>
+                    <td style="width: 25%; text-align: center;">${b.teacher || 'إدارة المدرسة'}</td>
+                </tr>`;
+            });
+        }
+
+        if (behaviorCount === 0) {
+            behTbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 15px;">لا توجد ملاحظات سلوكية مسجلة حالياً</td></tr>`;
+        }
+
+        resultSection.style.display = "block";
+
+    } catch (error) {
+        console.error(error);
+        errorMsg.style.color = "var(--danger-color)";
+        if (!isAuto) errorMsg.innerText = "حدث خطأ أثناء استعلام البيانات. تأكد من اتصالك بالإنترنت.";
+    }
+}
+</script>
+
+</body>
+</html>
