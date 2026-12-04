@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>متوسطة يحيى السماوي للبنات - بوابة ولي الأمر</title>
+    <title>متوسطة يحيى السماوي للبنات - بوابة اولياء الأمور</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -230,6 +230,13 @@
             transition: border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
         }
 
+        input:read-only {
+            background: rgba(15, 23, 42, 0.65);
+            color: #fde047;
+            border-color: rgba(253, 224, 71, 0.35);
+            cursor: not-allowed;
+        }
+
         input::placeholder {
             color: #64748b;
             font-size: 14px;
@@ -272,18 +279,6 @@
             transform: translateY(0);
         }
 
-        .btn-secondary {
-            background: rgba(51, 65, 85, 0.75);
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            color: #e2e8f0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(71, 85, 105, 0.9);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-        }
-
         .result-section {
             margin-top: 24px;
             display: none;
@@ -320,17 +315,21 @@
         .wavy-name {
             font-weight: 800;
             font-size: 17px;
-            background: linear-gradient(90deg, #c084fc, #f472b6, #38bdf8, #2dd4bf);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #fde047;
             display: inline-block;
-            animation: waveFlow 4.5s linear infinite;
+            text-shadow: 0 0 8px rgba(253, 224, 71, 0.85), 0 0 18px rgba(250, 204, 21, 0.65), 0 0 30px rgba(234, 179, 8, 0.4);
+            animation: yellowGlowPulse 2.4s ease-in-out infinite alternate;
         }
 
-        @keyframes waveFlow {
-            0% { background-position: 0% center; }
-            100% { background-position: 200% center; }
+        @keyframes yellowGlowPulse {
+            0% {
+                color: #fef08a;
+                text-shadow: 0 0 8px rgba(254, 240, 138, 0.8), 0 0 16px rgba(250, 204, 21, 0.55);
+            }
+            100% {
+                color: #fde047;
+                text-shadow: 0 0 12px rgba(253, 224, 71, 1), 0 0 24px rgba(250, 204, 21, 0.85), 0 0 36px rgba(234, 179, 8, 0.55);
+            }
         }
 
         /* تبويبات عصرية مرتبة بانتقال سلس */
@@ -582,18 +581,17 @@
         <h2>متوسطة يحيى السماوي للبنات</h2>
         
         <div class="welcome-box">
-            <strong>أهلاً بك عزيزي ولي الأمر المحترم</strong><br>
-            هنا يمكنك الاطلاع على آخر درجات ابنتك، غياباتها، وملاحظاتها السلوكية فور توفرها.
+            <strong>أهلاً بكِم أولياء الأمور المحترمون</strong><br>
+            هنا يمكنكِ الاطلاع على آخر درجات ابنتكِ، غياباتها، وملاحظاتها السلوكية فور توفرها.
         </div>
         
         <div class="form-group">
-            <label for="studentCode">أدخل الكود الخاص بابنتك:</label>
+            <label for="studentCode">أدخل الكود الخاص بابنتكِ:</label>
             <input type="text" id="studentCode" placeholder="مثال: YS80841765" autocomplete="off">
         </div>
         
         <div class="btn-group">
             <button onclick="fetchStudentData(false)">عرض البيانات</button>
-            <button onclick="clearSavedData()" class="btn-secondary">مسح الكود المحفوظ</button>
         </div>
         
         <div id="errorMsg" class="error-msg"></div>
@@ -652,7 +650,7 @@
                                 <th>ت</th>
                                 <th>التاريخ</th>
                                 <th>ملاحظة السلوك</th>
-                                <th>المدرس/الإداري</th>
+                                <th>المدرسة/الإدارية</th>
                             </tr>
                         </thead>
                         <tbody></tbody>
@@ -666,6 +664,13 @@
 <script>
 const STORAGE_CODE_KEY = 'yahya_samawi_student_code';
 const DATA_JSON_URL = 'students_data.json';
+
+function lockDeviceToCode(code) {
+    localStorage.setItem(STORAGE_CODE_KEY, code);
+    const input = document.getElementById('studentCode');
+    input.value = code;
+    input.readOnly = true;
+}
 
 // --- موسيقى خلفية هادئة مدمجة عبر Web Audio API ---
 const ambientPlayer = {
@@ -823,7 +828,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     const savedCode = localStorage.getItem(STORAGE_CODE_KEY);
     if (savedCode) {
-        document.getElementById('studentCode').value = savedCode;
+        lockDeviceToCode(savedCode);
         fetchStudentData(true);
     }
 
@@ -851,28 +856,26 @@ function switchTab(tabName) {
     }
 }
 
-function clearSavedData() {
-    localStorage.removeItem(STORAGE_CODE_KEY);
-    document.getElementById('studentCode').value = '';
-    document.getElementById('resultSection').style.display = 'none';
-    document.getElementById('errorMsg').style.color = '#5eead4';
-    document.getElementById('errorMsg').innerText = "تم مسح الكود المحفوظ بنجاح.";
-}
-
 async function fetchStudentData(isAuto = false) {
     if (!ambientPlayer.isPlaying && !ambientPlayer.userMuted) {
         ambientPlayer.start();
     }
 
-    const code = document.getElementById('studentCode').value.trim();
+    const lockedCode = localStorage.getItem(STORAGE_CODE_KEY);
+    const codeInput = document.getElementById('studentCode');
+    const code = lockedCode || codeInput.value.trim();
     const errorMsg = document.getElementById('errorMsg');
     const resultSection = document.getElementById('resultSection');
     
     errorMsg.innerText = "";
     resultSection.style.display = "none";
 
+    if (lockedCode && codeInput.value.trim() !== lockedCode) {
+        codeInput.value = lockedCode;
+    }
+
     if (!code) {
-        if (!isAuto) errorMsg.innerText = "الرجاء إدخال الكود الخاص بابنتك.";
+        if (!isAuto) errorMsg.innerText = "الرجاء إدخال الكود الخاص بابنتكِ.";
         return;
     }
 
@@ -895,7 +898,7 @@ async function fetchStudentData(isAuto = false) {
         }
 
         errorMsg.innerText = "";
-        localStorage.setItem(STORAGE_CODE_KEY, code);
+        lockDeviceToCode(code);
 
         const encryptedPayload = data[code];
         const decryptedString = decodeBase64UTF8(encryptedPayload);
@@ -903,7 +906,7 @@ async function fetchStudentData(isAuto = false) {
 
         let profileHtml = `
             <strong>اسم الطالبة:</strong> <span class="wavy-name">${student.profile.name || 'غير محدد'}</span><br>
-            <strong>المرحلة:</strong> ${student.profile.stage || ''} | <strong>القسم:</strong> ${student.profile.dept || ''} | <strong>الشعبة:</strong> ${student.profile.group || ''}<br>
+            <strong>المرحلة:</strong> ${student.profile.stage || ''} | <strong>الشعبة:</strong> ${student.profile.group || ''}<br>
             <strong>الرمز المدرسي:</strong> ${toArabicNumerals(student.profile.schoolCode || '')} | <strong>الكود:</strong> ${code}
         `;
         document.getElementById('studentProfile').innerHTML = profileHtml;
@@ -911,7 +914,7 @@ async function fetchStudentData(isAuto = false) {
         // --- 1. الدرجات (منع تكرار المادة لنفس الفترة الزمنية تماماً) ---
         const gradesTbody = document.querySelector('#gradesTable tbody');
         gradesTbody.innerHTML = "";
-        let hasExcellence = false;
+        let numericScores = [];
 
         if (student.grades && student.grades.length > 0) {
             const uniqueGradesMap = new Map();
@@ -939,7 +942,7 @@ async function fetchStudentData(isAuto = false) {
                     const normalizedScoreStr = rawScore.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
                     const hasNumericScore = normalizedScoreStr !== '' && !Number.isNaN(parseFloat(normalizedScoreStr));
                     let scoreVal = hasNumericScore ? parseFloat(normalizedScoreStr) : 0;
-                    if (hasNumericScore && scoreVal >= 90) hasExcellence = true;
+                    if (hasNumericScore) numericScores.push(scoreVal);
                     const isLowGrade = hasNumericScore && scoreVal <= 49;
                     
                     let arabicScore = toArabicNumerals(g.score || '-');
@@ -959,9 +962,10 @@ async function fetchStudentData(isAuto = false) {
             gradesTbody.innerHTML = `<tr><td colspan="4">لا توجد درجات مسجلة حالياً</td></tr>`;
         }
 
+        const allAbove89 = numericScores.length > 0 && numericScores.every(val => val > 89);
         const excellenceContainer = document.getElementById('excellenceContainer');
-        if (hasExcellence) {
-            excellenceContainer.innerHTML = `<div class="excellence-badge">🌟 نشكرك على تميز ابنتك!</div>`;
+        if (allAbove89) {
+            excellenceContainer.innerHTML = `<div class="excellence-badge">🌟 نشكركِ على تميز ابنتكِ!</div>`;
         } else {
             excellenceContainer.innerHTML = "";
         }
@@ -995,7 +999,7 @@ async function fetchStudentData(isAuto = false) {
         if (absenceCount > 21) {
             alertBox.innerHTML = `<div class="alert-box alert-3">⚠️ إنذار نهائي (تجاوز الغياب 21 يوماً)</div>`;
         } else if (absenceCount > 14) {
-            alertBox.innerHTML = `<div class="alert-box alert-2">⚠️ إنذار ثاني واستدعاء ولي أمر (تجاوز الغياب 14 يوماً)</div>`;
+            alertBox.innerHTML = `<div class="alert-box alert-2">⚠️ إنذار ثاني واستدعاء ولية أمر (تجاوز الغياب 14 يوماً)</div>`;
         } else if (absenceCount > 7) {
             alertBox.innerHTML = `<div class="alert-box alert-1">⚠️ إنذار أولي (تجاوز الغياب 7 أيام)</div>`;
         }
@@ -1031,7 +1035,7 @@ async function fetchStudentData(isAuto = false) {
     } catch (error) {
         console.error(error);
         errorMsg.style.color = "var(--danger-color)";
-        if (!isAuto) errorMsg.innerText = "حدث خطأ أثناء استعلام البيانات. تأكد من اتصالك بالإنترنت.";
+        if (!isAuto) errorMsg.innerText = "حدث خطأ أثناء استعلام البيانات. تأكدي من اتصالكِ بالإنترنت.";
     }
 }
 </script>
