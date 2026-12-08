@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -174,7 +174,7 @@
 
         h2 {
             text-align: center;
-            margin: 0 0 8px 0;
+            margin: 0 0 4px 0;
             font-size: 21px;
             font-weight: 800;
             background: linear-gradient(120deg, #f8fafc, #5eead4, #c084fc);
@@ -186,6 +186,20 @@
         @media (min-width: 768px) {
             h2 {
                 font-size: 25px;
+            }
+        }
+
+        .principal-subtitle {
+            text-align: center;
+            margin: 0 0 14px 0;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #99f6e4;
+        }
+
+        @media (min-width: 768px) {
+            .principal-subtitle {
+                font-size: 15px;
             }
         }
 
@@ -277,6 +291,17 @@
 
         button:active {
             transform: translateY(0);
+        }
+
+        .clear-code-btn {
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(190, 18, 60, 0.28));
+            border-color: rgba(251, 113, 133, 0.4);
+            color: #fecdd3;
+            box-shadow: 0 4px 14px rgba(244, 63, 94, 0.18);
+        }
+
+        .clear-code-btn:hover {
+            box-shadow: 0 7px 20px rgba(244, 63, 94, 0.3);
         }
 
         .result-section {
@@ -579,6 +604,7 @@
         </div>
 
         <h2>متوسطة يحيى السماوي للبنات</h2>
+        <div class="principal-subtitle">مديرة المدرسة م.م. نور رياض</div>
         
         <div class="welcome-box">
             <strong>أهلاً بكِم أولياء الأمور المحترمون</strong><br>
@@ -592,6 +618,7 @@
         
         <div class="btn-group">
             <button onclick="fetchStudentData(false)">عرض البيانات</button>
+            <button type="button" class="clear-code-btn" onclick="clearSavedCode()">مسح الكود</button>
         </div>
         
         <div id="errorMsg" class="error-msg"></div>
@@ -670,6 +697,16 @@ function lockDeviceToCode(code) {
     const input = document.getElementById('studentCode');
     input.value = code;
     input.readOnly = true;
+}
+
+function clearSavedCode() {
+    localStorage.removeItem(STORAGE_CODE_KEY);
+    const input = document.getElementById('studentCode');
+    input.readOnly = false;
+    input.value = '';
+    input.focus();
+    document.getElementById('errorMsg').innerText = '';
+    document.getElementById('resultSection').style.display = 'none';
 }
 
 // --- موسيقى خلفية هادئة مدمجة عبر Web Audio API ---
