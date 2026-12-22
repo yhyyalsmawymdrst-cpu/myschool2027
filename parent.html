@@ -525,22 +525,46 @@
             transition: background-color 0.2s ease;
         }
 
-        /* تنسيق جدول الدرجات الداكن */
-        #gradesTab th {
+        /* تنسيق جدول الدرجات الداكن (مكبر للهواتف) */
+        #gradesTable {
+            font-size: 16px;
+        }
+        #gradesTable th {
             background: linear-gradient(180deg, rgba(37, 99, 235, 0.42), rgba(29, 78, 216, 0.28));
             color: #e0f2fe;
-            font-weight: 700;
+            font-weight: 800;
+            font-size: 16px;
+            padding: 13px 10px;
         }
-        #gradesTab td {
+        #gradesTable td {
             background-color: rgba(15, 23, 42, 0.65);
             color: #f1f5f9;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 13px 10px;
         }
-        #gradesTab tr:hover td {
+        #gradesTable .grade-score-cell {
+            font-size: 21px;
+            font-weight: 800;
+            color: #5eead4;
+        }
+        #gradesTable tr:hover td {
             background-color: rgba(30, 58, 138, 0.32);
         }
 
+        @media (min-width: 768px) {
+            #gradesTable,
+            #gradesTable th,
+            #gradesTable td {
+                font-size: 17px;
+            }
+            #gradesTable .grade-score-cell {
+                font-size: 23px;
+            }
+        }
+
         .low-grade {
-            color: #f43f5e;
+            color: #f43f5e !important;
             text-decoration: underline;
             text-decoration-color: #f43f5e;
         }
@@ -694,8 +718,8 @@
                     <table id="gradesTable">
                         <thead>
                             <tr>
+                                <th>ت</th>
                                 <th>المادة</th>
-                                <th>الفترة</th>
                                 <th>الدرجة</th>
                                 <th>التاريخ</th>
                             </tr>
@@ -970,7 +994,7 @@ function renderGradesTable() {
         : currentFilteredGrades.filter(g => (g.period || '').trim() === selectedPeriod);
 
     if (visibleGrades.length > 0) {
-        visibleGrades.forEach(g => {
+        visibleGrades.forEach((g, idx) => {
             const rawScore = g.score !== null && g.score !== undefined ? String(g.score).trim() : '';
             const normalizedScoreStr = rawScore.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
             const hasNumericScore = normalizedScoreStr !== '' && !Number.isNaN(parseFloat(normalizedScoreStr));
@@ -978,13 +1002,14 @@ function renderGradesTable() {
             if (hasNumericScore) numericScores.push(scoreVal);
             const isLowGrade = hasNumericScore && scoreVal <= 49;
 
+            let arabicIndex = toArabicNumerals(idx + 1);
             let arabicScore = toArabicNumerals(g.score || '-');
             let arabicDate = toArabicNumerals(g.date || '-');
 
             gradesTbody.innerHTML += `<tr>
+                <td>${arabicIndex}</td>
                 <td>${g.subject || '-'}</td>
-                <td>${g.period || '-'}</td>
-                <td><b class="${isLowGrade ? 'low-grade' : ''}">${arabicScore}</b></td>
+                <td class="grade-score-cell"><b class="${isLowGrade ? 'low-grade' : ''}">${arabicScore}</b></td>
                 <td>${arabicDate}</td>
             </tr>`;
         });
