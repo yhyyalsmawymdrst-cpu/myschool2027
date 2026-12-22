@@ -445,46 +445,54 @@
             }
         }
 
-        /* شريط اختيار الفترة الزمنية داخل تبويب الدرجات */
-        .period-filter-bar {
+        /* شريط أزرار اختيار الفترة الزمنية داخل تبويب الدرجات */
+        .period-filter-section {
+            margin-bottom: 16px;
+            text-align: right;
+        }
+
+        .period-filter-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #5eead4;
+            margin: 0 0 10px 0;
+        }
+
+        .period-pills {
             display: flex;
             flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
             gap: 10px;
-            background: rgba(15, 23, 42, 0.78);
-            border: 1px solid rgba(56, 189, 248, 0.28);
-            border-radius: 12px;
-            padding: 10px 14px;
-            margin-bottom: 14px;
+            align-items: center;
         }
 
-        .period-filter-label {
-            font-size: 13px;
-            font-weight: 700;
-            color: #bae6fd;
-            margin: 0;
-        }
-
-        .period-select {
-            flex: 1;
-            min-width: 210px;
-            padding: 9px 12px;
-            background: rgba(9, 13, 24, 0.92);
-            color: #f8fafc;
-            border: 1.5px solid rgba(56, 189, 248, 0.42);
-            border-radius: 10px;
+        .period-pill-btn {
+            flex: unset;
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: rgba(30, 41, 59, 0.85);
+            color: #e2e8f0;
+            border: 1.5px solid rgba(148, 163, 184, 0.38);
             font-size: 13.5px;
             font-weight: 700;
             font-family: 'Cairo', sans-serif;
             cursor: pointer;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: none;
+            transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
         }
 
-        .period-select:focus {
-            outline: none;
-            border-color: var(--secondary-color);
-            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
+        .period-pill-btn:hover {
+            filter: none;
+            transform: translateY(-1px);
+            border-color: rgba(94, 234, 212, 0.65);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(20, 184, 166, 0.2);
+        }
+
+        .period-pill-btn.active {
+            background: linear-gradient(135deg, #0d9488 0%, #2563eb 100%);
+            color: #ffffff;
+            border: 1.5px solid #5eead4;
+            box-shadow: 0 0 18px rgba(45, 212, 191, 0.38), 0 4px 14px rgba(37, 99, 235, 0.35);
         }
 
         .table-responsive {
@@ -677,11 +685,9 @@
 
             <!-- تبويب الدرجات -->
             <div id="gradesTab" class="tab-content active">
-                <div class="period-filter-bar" id="periodFilterBar" style="display: none;">
-                    <label for="periodFilter" class="period-filter-label">اختر الفترة الزمنية:</label>
-                    <select id="periodFilter" class="period-select" onchange="renderGradesTable()">
-                        <option value="__ALL__">جميع الفترات</option>
-                    </select>
+                <div class="period-filter-section" id="periodFilterBar" style="display: none;">
+                    <div class="period-filter-title">اختر الفترة أو الشهر لعرض الدرجات:</div>
+                    <div class="period-pills" id="periodPills"></div>
                 </div>
                 <div id="excellenceContainer"></div>
                 <div class="table-responsive">
@@ -740,6 +746,7 @@
 const STORAGE_CODE_KEY = 'yahya_samawi_student_code';
 const DATA_JSON_URL = 'students_data.json';
 let currentFilteredGrades = [];
+let selectedPeriod = '__ALL__';
 
 function lockDeviceToCode(code) {
     localStorage.setItem(STORAGE_CODE_KEY, code);
@@ -757,7 +764,9 @@ function clearSavedCode() {
     document.getElementById('errorMsg').innerText = '';
     document.getElementById('resultSection').style.display = 'none';
     currentFilteredGrades = [];
+    selectedPeriod = '__ALL__';
     document.getElementById('periodFilterBar').style.display = 'none';
+    document.getElementById('periodPills').innerHTML = '';
 }
 
 // --- موسيقى خلفية هادئة مدمجة عبر Web Audio API ---
@@ -903,29 +912,55 @@ function toArabicNumerals(input) {
 
 function populatePeriodFilter(grades) {
     const filterBar = document.getElementById('periodFilterBar');
-    const select = document.getElementById('periodFilter');
+    const pillsContainer = document.getElementById('periodPills');
     const periods = [...new Set(
         grades
             .map(g => (g.period || '').trim())
             .filter(p => p.length > 0)
     )];
 
-    select.innerHTML = '<option value="__ALL__">جميع الفترات</option>';
+    pillsContainer.innerHTML = '';
+
+    if (periods.length === 0) {
+        filterBar.style.display = 'none';
+        selectedPeriod = '__ALL__';
+        return;
+    }
+
+    selectedPeriod = periods[0];
+
     periods.forEach(period => {
-        const opt = document.createElement('option');
-        opt.value = period;
-        opt.textContent = period;
-        select.appendChild(opt);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'period-pill-btn' + (period === selectedPeriod ? ' active' : '');
+        btn.dataset.period = period;
+        btn.textContent = period;
+        btn.onclick = () => selectPeriodPill(period);
+        pillsContainer.appendChild(btn);
     });
 
-    filterBar.style.display = periods.length > 0 ? 'flex' : 'none';
-    select.value = '__ALL__';
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'period-pill-btn';
+    allBtn.dataset.period = '__ALL__';
+    allBtn.textContent = 'عرض كافة الدرجات';
+    allBtn.onclick = () => selectPeriodPill('__ALL__');
+    pillsContainer.appendChild(allBtn);
+
+    filterBar.style.display = 'block';
+}
+
+function selectPeriodPill(periodValue) {
+    selectedPeriod = periodValue;
+    document.querySelectorAll('#periodPills .period-pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.period === periodValue);
+    });
+    renderGradesTable();
 }
 
 function renderGradesTable() {
     const gradesTbody = document.querySelector('#gradesTable tbody');
     const excellenceContainer = document.getElementById('excellenceContainer');
-    const selectedPeriod = document.getElementById('periodFilter').value;
 
     gradesTbody.innerHTML = "";
     let numericScores = [];
