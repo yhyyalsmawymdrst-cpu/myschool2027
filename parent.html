@@ -445,6 +445,48 @@
             }
         }
 
+        /* شريط اختيار الفترة الزمنية داخل تبويب الدرجات */
+        .period-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+        }
+
+        .period-filter-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #bae6fd;
+            margin: 0;
+        }
+
+        .period-select {
+            flex: 1;
+            min-width: 210px;
+            padding: 9px 12px;
+            background: rgba(9, 13, 24, 0.92);
+            color: #f8fafc;
+            border: 1.5px solid rgba(56, 189, 248, 0.42);
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .period-select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
+        }
+
         .table-responsive {
             width: 100%;
             overflow-x: auto;
@@ -635,6 +677,12 @@
 
             <!-- تبويب الدرجات -->
             <div id="gradesTab" class="tab-content active">
+                <div class="period-filter-bar" id="periodFilterBar" style="display: none;">
+                    <label for="periodFilter" class="period-filter-label">اختر الفترة الزمنية:</label>
+                    <select id="periodFilter" class="period-select" onchange="renderGradesTable()">
+                        <option value="__ALL__">جميع الفترات</option>
+                    </select>
+                </div>
                 <div id="excellenceContainer"></div>
                 <div class="table-responsive">
                     <table id="gradesTable">
@@ -691,6 +739,7 @@
 <script>
 const STORAGE_CODE_KEY = 'yahya_samawi_student_code';
 const DATA_JSON_URL = 'students_data.json';
+let currentFilteredGrades = [];
 
 function lockDeviceToCode(code) {
     localStorage.setItem(STORAGE_CODE_KEY, code);
@@ -707,6 +756,8 @@ function clearSavedCode() {
     input.focus();
     document.getElementById('errorMsg').innerText = '';
     document.getElementById('resultSection').style.display = 'none';
+    currentFilteredGrades = [];
+    document.getElementById('periodFilterBar').style.display = 'none';
 }
 
 // --- موسيقى خلفية هادئة مدمجة عبر Web Audio API ---
@@ -850,6 +901,70 @@ function toArabicNumerals(input) {
     return str.replace(/\d/g, (digit) => arabicNumbers[digit]);
 }
 
+function populatePeriodFilter(grades) {
+    const filterBar = document.getElementById('periodFilterBar');
+    const select = document.getElementById('periodFilter');
+    const periods = [...new Set(
+        grades
+            .map(g => (g.period || '').trim())
+            .filter(p => p.length > 0)
+    )];
+
+    select.innerHTML = '<option value="__ALL__">جميع الفترات</option>';
+    periods.forEach(period => {
+        const opt = document.createElement('option');
+        opt.value = period;
+        opt.textContent = period;
+        select.appendChild(opt);
+    });
+
+    filterBar.style.display = periods.length > 0 ? 'flex' : 'none';
+    select.value = '__ALL__';
+}
+
+function renderGradesTable() {
+    const gradesTbody = document.querySelector('#gradesTable tbody');
+    const excellenceContainer = document.getElementById('excellenceContainer');
+    const selectedPeriod = document.getElementById('periodFilter').value;
+
+    gradesTbody.innerHTML = "";
+    let numericScores = [];
+
+    const visibleGrades = selectedPeriod === '__ALL__'
+        ? currentFilteredGrades
+        : currentFilteredGrades.filter(g => (g.period || '').trim() === selectedPeriod);
+
+    if (visibleGrades.length > 0) {
+        visibleGrades.forEach(g => {
+            const rawScore = g.score !== null && g.score !== undefined ? String(g.score).trim() : '';
+            const normalizedScoreStr = rawScore.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+            const hasNumericScore = normalizedScoreStr !== '' && !Number.isNaN(parseFloat(normalizedScoreStr));
+            let scoreVal = hasNumericScore ? parseFloat(normalizedScoreStr) : 0;
+            if (hasNumericScore) numericScores.push(scoreVal);
+            const isLowGrade = hasNumericScore && scoreVal <= 49;
+
+            let arabicScore = toArabicNumerals(g.score || '-');
+            let arabicDate = toArabicNumerals(g.date || '-');
+
+            gradesTbody.innerHTML += `<tr>
+                <td>${g.subject || '-'}</td>
+                <td>${g.period || '-'}</td>
+                <td><b class="${isLowGrade ? 'low-grade' : ''}">${arabicScore}</b></td>
+                <td>${arabicDate}</td>
+            </tr>`;
+        });
+    } else {
+        gradesTbody.innerHTML = `<tr><td colspan="4">لا توجد درجات مسجلة حالياً</td></tr>`;
+    }
+
+    const allAbove89 = numericScores.length > 0 && numericScores.every(val => val > 89);
+    if (allAbove89) {
+        excellenceContainer.innerHTML = `<div class="excellence-badge">🌟 نشكركِ على تميز ابنتكِ!</div>`;
+    } else {
+        excellenceContainer.innerHTML = "";
+    }
+}
+
 window.addEventListener('DOMContentLoaded', () => {
     try {
         ambientPlayer.start();
@@ -948,10 +1063,8 @@ async function fetchStudentData(isAuto = false) {
         `;
         document.getElementById('studentProfile').innerHTML = profileHtml;
 
-        // --- 1. الدرجات (منع تكرار المادة لنفس الفترة الزمنية تماماً) ---
-        const gradesTbody = document.querySelector('#gradesTable tbody');
-        gradesTbody.innerHTML = "";
-        let numericScores = [];
+        // --- 1. الدرجات (منع تكرار المادة لنفس الفترة الزمنية تماماً + فلترة حسب الفترة) ---
+        currentFilteredGrades = [];
 
         if (student.grades && student.grades.length > 0) {
             const uniqueGradesMap = new Map();
@@ -971,41 +1084,11 @@ async function fetchStudentData(isAuto = false) {
                 }
             });
 
-            const filteredGrades = Array.from(uniqueGradesMap.values());
-
-            if (filteredGrades.length > 0) {
-                filteredGrades.forEach(g => {
-                    const rawScore = g.score !== null && g.score !== undefined ? String(g.score).trim() : '';
-                    const normalizedScoreStr = rawScore.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-                    const hasNumericScore = normalizedScoreStr !== '' && !Number.isNaN(parseFloat(normalizedScoreStr));
-                    let scoreVal = hasNumericScore ? parseFloat(normalizedScoreStr) : 0;
-                    if (hasNumericScore) numericScores.push(scoreVal);
-                    const isLowGrade = hasNumericScore && scoreVal <= 49;
-                    
-                    let arabicScore = toArabicNumerals(g.score || '-');
-                    let arabicDate = toArabicNumerals(g.date || '-');
-
-                    gradesTbody.innerHTML += `<tr>
-                        <td>${g.subject || '-'}</td>
-                        <td>${g.period || '-'}</td>
-                        <td><b class="${isLowGrade ? 'low-grade' : ''}">${arabicScore}</b></td>
-                        <td>${arabicDate}</td>
-                    </tr>`;
-                });
-            } else {
-                gradesTbody.innerHTML = `<tr><td colspan="4">لا توجد درجات مسجلة حالياً</td></tr>`;
-            }
-        } else {
-            gradesTbody.innerHTML = `<tr><td colspan="4">لا توجد درجات مسجلة حالياً</td></tr>`;
+            currentFilteredGrades = Array.from(uniqueGradesMap.values());
         }
 
-        const allAbove89 = numericScores.length > 0 && numericScores.every(val => val > 89);
-        const excellenceContainer = document.getElementById('excellenceContainer');
-        if (allAbove89) {
-            excellenceContainer.innerHTML = `<div class="excellence-badge">🌟 نشكركِ على تميز ابنتكِ!</div>`;
-        } else {
-            excellenceContainer.innerHTML = "";
-        }
+        populatePeriodFilter(currentFilteredGrades);
+        renderGradesTable();
 
         // --- 2. الغيابات (تقتصر حصراً على الغيابات الفعلية فقط) ---
         const attTbody = document.querySelector('#attendanceTable tbody');
